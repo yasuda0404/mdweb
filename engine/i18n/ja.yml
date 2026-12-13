@@ -1,0 +1,31 @@
+# 日本語の文言。キーと意味は en.yml を参照
+og_locale: ja_JP
+skip_to_content: 本文へ移動
+menu: メニュー
+main_menu: メインメニュー
+footer_menu: フッターメニュー
+breadcrumb: パンくずリスト
+language: 言語
+logo_label: "{site} トップ"
+home: Home
+toc: 目次
+recent: "最近の{section}"
+to_list: "{section} 一覧へ"
+related: "関連する{section}"
+filter: 絞り込み
+all: All
+more: もっと見る
+close: 閉じる
+slider: スライダー
+slider_prev: 前へ
+slider_next: 次へ
+slider_pause: 一時停止
+slider_play: 再生
+not_found_title: ページが見つかりません
+not_found_text: お探しのページは移動または削除された可能性があります。
+not_found_path: "<code>{path}</code> に対応するページはありません。"
+back_to_top: トップへ戻る
+page_list: ページ一覧
+no_pages: ページがありません
+no_pages_hint: Markdown ファイル(.md)を追加してください。
+untranslated: "このページの{language}版はまだありません。元の言語のページを表示しています。"

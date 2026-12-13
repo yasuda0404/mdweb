@@ -1,0 +1,32 @@
+# English strings. Every key used by the engine and the standard theme is here;
+# languages without a dictionary fall back to this file.
+og_locale: en_US                 # og:locale
+skip_to_content: Skip to content # link at the top of the page for keyboard users
+menu: Menu                       # menu button on phones
+main_menu: Main menu             # aria-label of the header menu
+footer_menu: Footer menu         # aria-label of the footer menu
+breadcrumb: Breadcrumb           # aria-label of the breadcrumb
+language: Language               # aria-label of the language switcher
+logo_label: "{site} home"        # aria-label of the logo link
+home: Home                       # first item of the breadcrumb
+toc: Contents                    # table of contents (docs theme)
+recent: "Recent {section}"       # side box on a post page
+to_list: "All {section}"         # link to the list page
+related: "Related {section}"     # related posts on a post page
+filter: Filter                   # aria-label of the tag filter buttons
+all: All                         # "show everything" filter button
+more: Show more                  # button that loads more list items
+close: Close                    # close button of the enlarged image (::: gallery)
+slider: Slider                   # aria-label of the slider (::: slider)
+slider_prev: Previous           # slider button: previous image
+slider_next: Next               # slider button: next image
+slider_pause: Pause             # slider button: stop automatic switching (::: slider auto=5)
+slider_play: Play               # slider button: resume automatic switching
+not_found_title: Page not found
+not_found_text: The page you are looking for may have been moved or deleted.
+not_found_path: "There is no page at <code>{path}</code>."
+back_to_top: Back to home
+page_list: Pages
+no_pages: No pages yet
+no_pages_hint: Add Markdown (.md) files.
+untranslated: "This page is not available in {language} yet. Showing the original."

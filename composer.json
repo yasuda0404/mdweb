@@ -1,0 +1,36 @@
+{
+    "name": "xooms/mdweb",
+    "description": "Markdown ファイルを置くだけで HTML サイトとして配信するエンジン(heteml 向け)",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "league/commonmark": "^2.10.9",
+        "symfony/yaml": "^7.4"
+    },
+    "require-dev": {
+        "anthropic-ai/sdk": "^1.20",
+        "guzzlehttp/guzzle": "^7",
+        "league/html-to-markdown": "^5.2",
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Mdweb\\": "engine/src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Mdweb\\Tests\\": "tests/",
+            "Mdweb\\Migrate\\": "tools/src/",
+            "Mdweb\\Editor\\": "editor/src/"
+        }
+    },
+    "config": {
+        "vendor-dir": "engine/vendor",
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    }
+}

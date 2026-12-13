@@ -1,0 +1,7 @@
+# mdweb エンジン(_mdweb/)の中身は外から直接読ませない。
+# 入口の index.php だけは、公開ディレクトリの .htaccess からの内部書き換えで実行されるので許可する
+# (外からの /_mdweb/... への直接アクセスは公開ディレクトリの .htaccess が 404 にする)。
+Require all denied
+<Files "index.php">
+  Require all granted
+</Files>

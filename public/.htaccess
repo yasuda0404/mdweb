@@ -1,0 +1,58 @@
+# mdweb: 公開ディレクトリ(またはその中のサブディレクトリ)に置く .htaccess
+# Markdown のページへのリクエストを _mdweb/index.php に回す。
+# ドメイン直下(example.com/)にも、サブディレクトリ(example.com/mdweb/)にも、
+# 上の階層の .htaccess で書き換えて別の URL(example.com/ → example.com/md1/)として見せる形にも、そのまま置ける。
+
+# ===== サイトごとの設定(ここから) =========================================
+# エンジンの更新には更新用 zip(.htaccess を含まない)を使うので、ここに書いた設定は消えない。
+#
+# Basic 認証をかけるときは、次の 4 行の先頭の "# " を外し、パスワードファイルの場所を書く。
+# AuthType Basic
+# AuthName "mdweb"
+# AuthUserFile /home/users/.../.htpasswd
+# Require valid-user
+# ===== サイトごとの設定(ここまで) =========================================
+
+Options -Indexes
+DirectoryIndex disabled
+# ディレクトリへの末尾スラッシュの付け足しは Apache ではなくエンジンが行う
+# (上の階層から書き換えて見せているとき、Apache が実際の置き場所 /md1/ の URL に転送してしまうのを防ぐ)。
+# この .htaccess がある場所そのもの(/mdweb → /mdweb/)だけは Apache に任せる。
+DirectorySlash Off
+<If "-f '%{REQUEST_FILENAME}/_mdweb/index.php'">
+  DirectorySlash On
+</If>
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# この .htaccess がある場所の URL パスを MDWEB_BASE に入れる(ドメイン直下なら空)
+RewriteCond %{REQUEST_URI}::$0 ^(/.+)/(.*)::\2$
+RewriteRule .* - [E=MDWEB_BASE:%1]
+
+# "_" や "." で始まるパス(下書き、_mdweb、_site、.htpasswd など)は外から見せない。
+# エンジンの入口 _mdweb/index.php への内部書き換えだけは通す。
+RewriteCond %{REQUEST_URI} !/_mdweb/index\.php$
+RewriteCond %{REQUEST_URI} !/\.well-known/
+RewriteRule (^|/)[_.] - [R=404,L]
+
+# 公開ディレクトリに置かれたプログラム(.php など)は実行させない。動かすのはエンジンの入口だけ
+# (誤ってアップロードされたファイルや、乗っ取られたアカウントからのアップロードで任意のコードが動くのを防ぐ)
+RewriteCond %{REQUEST_URI} !/_mdweb/index\.php$
+RewriteRule \.(php[0-9]?|phtml|phar|phps|cgi|pl|py|sh)(/|$) - [R=404,NC,L]
+
+# 設定・下書き・エディタのバックアップなど、ページの元になるファイルはそのまま返さない
+RewriteRule \.(ya?ml|bak|old|orig|save|swp|swo|tmp|sql|log|ini|env|lock|dist)$ - [R=404,NC,L]
+RewriteRule ~$ - [R=404,L]
+
+# .md への直接アクセスはエンジンがきれいな URL へ 301 で転送する(大文字の .MD なども元ファイルを見せない)
+RewriteRule \.md$ %{ENV:MDWEB_BASE}/_mdweb/index.php [NC,L]
+
+# 実在するファイル(画像・CSS・既存の .html など)はそのまま返す
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# それ以外はすべてエンジンへ
+RewriteRule ^ %{ENV:MDWEB_BASE}/_mdweb/index.php [L,QSA]
+</IfModule>

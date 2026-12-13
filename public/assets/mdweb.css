@@ -1,0 +1,217 @@
+/* mdweb: 本文(Markdown)と記法ブロックの見た目。既定のレイアウトとテーマの両方で使う。
+   色は CSS 変数(--fg --muted --border --surface --accent --accent-bg)で決まる */
+
+/* ---- markdown body ---- */
+.markdown-body { max-width: 760px; overflow-wrap: break-word; }
+.markdown-body > :first-child { margin-top: 0; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3,
+.markdown-body h4, .markdown-body h5, .markdown-body h6 {
+  position: relative;
+  margin: 1.8em 0 0.6em;
+  line-height: 1.35;
+}
+.markdown-body h1 { font-size: 2rem; }
+.markdown-body h2 { font-size: 1.5rem; padding-bottom: 0.3em; border-bottom: 1px solid var(--border); }
+.markdown-body h3 { font-size: 1.25rem; }
+.markdown-body .anchor {
+  position: absolute;
+  left: -1em;
+  padding-right: 0.2em;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+}
+.markdown-body :is(h1, h2, h3, h4, h5, h6):hover .anchor { opacity: 1; }
+
+.markdown-body p, .markdown-body ul, .markdown-body ol,
+.markdown-body blockquote, .markdown-body table, .markdown-body pre { margin: 0 0 1em; }
+.markdown-body ul, .markdown-body ol { padding-left: 1.6em; }
+.markdown-body li + li { margin-top: 0.25em; }
+.markdown-body li > input[type="checkbox"] { margin: 0 0.4em 0 -1.4em; }
+.markdown-body li:has(> input[type="checkbox"]) { list-style: none; }
+.markdown-body blockquote {
+  padding: 0 1em;
+  color: var(--muted);
+  border-left: 4px solid var(--border);
+}
+.markdown-body hr { border: 0; border-top: 1px solid var(--border); margin: 2em 0; }
+.markdown-body img { max-width: 100%; height: auto; }
+
+.markdown-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+  background: var(--surface);
+  border-radius: 6px;
+}
+.markdown-body pre {
+  padding: 16px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.markdown-body pre code { padding: 0; background: none; font-size: 0.85rem; }
+.markdown-body pre code.hljs { background: none; padding: 0; }
+
+.markdown-body table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.markdown-body th, .markdown-body td { padding: 6px 13px; border: 1px solid var(--border); }
+.markdown-body th { background: var(--surface); font-weight: 600; }
+
+/* ---- page title / date (front matter) ---- */
+.markdown-body .page-date { margin: -0.4em 0 1.5em; color: var(--muted); font-size: 0.875rem; }
+
+/* ---- ::: blocks ---- */
+.md-note {
+  margin: 0 0 1em;
+  padding: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+}
+.md-note > :last-child { margin-bottom: 0; }
+
+/* ::: accordion: クリックで縦に開閉する項目(<details>) */
+.md-accordion { margin: 0 0 1em; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.md-accordion details + details { border-top: 1px solid var(--border); }
+.md-accordion summary {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer;
+  font-weight: 600; line-height: 1.5; list-style: none; background: var(--surface);
+}
+.md-accordion summary::-webkit-details-marker { display: none; }
+.md-accordion summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin-left: auto;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform 0.2s;
+}
+.md-accordion details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.md-accordion summary:hover { color: var(--accent); }
+.md-accordion summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.md-accordion-body { padding: 12px 16px; }
+.md-accordion-body > :last-child { margin-bottom: 0; }
+
+/* 訳がないので元の言語の本文を出しているときの案内(_site.yml の untranslated: fallback) */
+.md-untranslated { margin: 0 0 1.5em; padding: 8px 14px; background: var(--surface); border-radius: 6px; color: var(--muted); font-size: 0.875rem; }
+
+.md-columns { display: flex; gap: 16px; margin: 0 0 1em; }
+.md-col { flex: 1 1 0; min-width: 0; }
+.md-col > :last-child { margin-bottom: 0; }
+
+.md-embed { position: relative; margin: 0 0 1em; border-radius: 8px; overflow: hidden; background: var(--surface); }
+.md-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.md-video { aspect-ratio: 16 / 9; }
+.md-map { aspect-ratio: 3 / 2; }
+
+.md-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.markdown-body .md-gallery li { margin: 0; }
+.md-gallery a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 6px; background: var(--surface); }
+.md-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+.md-gallery a:hover img { transform: scale(1.04); }
+/* ::: gallery 3x2: 横の枚数を固定したグリッド(スマートフォンでは下の @media で横 1 枚) */
+.md-gallery-grid { grid-template-columns: repeat(var(--md-gallery-cols, 3), minmax(0, 1fr)); }
+
+/* ギャラリーの画像の拡大表示(assets/mdweb.js が作る <dialog>) */
+.md-lightbox {
+  max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; margin: 0; padding: 0;
+  border: 0; background: transparent; color: #fff;
+}
+.md-lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.md-lightbox::backdrop { background: rgba(0, 0, 0, 0.85); }
+.md-lightbox figure { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; height: 100%; margin: 0; padding: 56px 16px 16px; box-sizing: border-box; }
+.md-lightbox img { display: block; flex: 1; min-height: 0; width: 100%; height: auto; max-width: none; object-fit: contain; border-radius: 0; }
+.md-lightbox figcaption { font-size: 0.9rem; text-align: center; }
+.md-lightbox figcaption:empty { display: none; }
+.md-lightbox-close {
+  position: fixed; top: 12px; right: 12px;
+  font: inherit; font-size: 0.9rem; padding: 6px 16px; cursor: pointer;
+  color: #fff; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 999px;
+}
+.md-lightbox-close:hover, .md-lightbox-close:focus-visible { background: rgba(255, 255, 255, 0.2); }
+
+.md-list { margin: 0 0 1em; padding: 0; list-style: none; }
+.markdown-body .md-list li { margin: 0; }
+.md-list-list li { border-bottom: 1px solid var(--border); }
+.md-list-list a { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 16px; padding: 10px 0; text-decoration: none; color: var(--fg); }
+.md-list-list a:hover .md-list-title { color: var(--accent); }
+.md-list time { color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+.md-list-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.md-list-tiles a { display: flex; flex-direction: column; gap: 6px; color: var(--fg); text-decoration: none; }
+.md-list-tiles img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--surface); }
+.md-list-tiles a:hover .md-list-title { color: var(--accent); }
+.md-list-tiles .md-list-title { font-weight: 600; line-height: 1.4; }
+.md-unknown { color: var(--muted); font-family: ui-monospace, monospace; font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  .md-columns { flex-direction: column; gap: 4px; }
+  .md-col { flex-basis: auto !important; }
+  .md-gallery-grid { grid-template-columns: 1fr; }
+}
+
+.md-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.md-filter button {
+  font: inherit; font-size: 0.85rem; padding: 4px 12px; cursor: pointer;
+  color: var(--fg); background: var(--bg, transparent); border: 1px solid var(--border); border-radius: 999px;
+}
+.md-filter button[aria-pressed="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+.md-more {
+  display: block; margin: 8px auto 0; padding: 8px 32px; cursor: pointer;
+  font: inherit; color: var(--accent); background: transparent; border: 1px solid var(--accent); border-radius: 999px;
+}
+.md-more:hover { color: #fff; background: var(--accent); }
+.md-list-thumb { display: block; }
+.md-list-thumb-empty { aspect-ratio: 4 / 3; border-radius: 6px; background: var(--surface); }
+.md-list li[hidden] { display: none; }
+
+/* ::: slider: 1 枚ずつ表示するスライダー。JavaScript がなければ横スクロール(スワイプ)で見られる */
+.md-slider { position: relative; margin: 0 0 1em; }
+.md-slider-track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  aspect-ratio: var(--md-slider-ratio, 16 / 9); border-radius: 8px; background: var(--surface);
+}
+.md-slider-track::-webkit-scrollbar { display: none; }
+.md-slider-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.md-slider-slide { position: relative; flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.markdown-body .md-slider-slide img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.md-slider-slide figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 16px 12px;
+  color: #fff; font-size: 0.9rem; line-height: 1.5; background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+.md-slider-prev, .md-slider-next {
+  position: absolute; top: 0; bottom: 36px; margin: auto 0; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  font: inherit; font-size: 1.8rem; line-height: 1; color: #fff;
+  background: rgba(0, 0, 0, 0.4); border: 0; border-radius: 50%; transition: background 0.2s;
+}
+.md-slider-prev { left: 12px; }
+.md-slider-next { right: 12px; }
+.md-slider-prev:hover, .md-slider-next:hover { background: rgba(0, 0, 0, 0.65); }
+.md-slider-prev span, .md-slider-next span { position: relative; top: -2px; }
+.md-slider-nav { display: flex; justify-content: center; align-items: center; gap: 4px; height: 36px; }
+.md-slider-dot { width: 24px; height: 24px; padding: 0; cursor: pointer; background: none; border: 0; }
+.md-slider-dot::before {
+  content: ""; display: block; width: 8px; height: 8px; margin: auto; border-radius: 50%;
+  background: var(--border); transition: background 0.2s, transform 0.2s;
+}
+.md-slider-dot:hover::before { background: var(--muted); }
+.md-slider-dot[aria-current="true"]::before { background: var(--accent); transform: scale(1.25); }
+.md-slider-toggle {
+  display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: 8px; padding: 0; cursor: pointer;
+  color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 999px;
+}
+.md-slider-toggle svg { width: 10px; height: 10px; }
+.md-slider-toggle:hover { color: var(--fg); border-color: var(--muted); }
+.md-slider button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .md-slider-slide figcaption { padding: 24px 12px 8px; font-size: 0.8rem; }
+  .md-slider-prev, .md-slider-next { width: 36px; height: 36px; font-size: 1.5rem; }
+  .md-slider-prev { left: 8px; }
+  .md-slider-next { right: 8px; }
+}

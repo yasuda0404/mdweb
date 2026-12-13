@@ -1,0 +1,98 @@
+# サイト定義。このファイルを書き換えると、メニュー・一覧・トップの表示が変わります。
+#
+# ページは web/ の中のフォルダの構成がそのまま URL になります。
+#   web/about/index.md          → /about/
+#   web/about/access/index.md   → /about/access/(同じフォルダに画像などを置ける)
+# ページを置けばすぐに公開され、メニュー・一覧にも出ます。
+#
+# 多言語: ファイル名に言語の印を付けると、その言語のページになります(languages に書いた言語)。
+#   web/about/index.md          → /about/       基本の言語(site.lang)
+#   web/about/index.en.md       → /en/about/    英語。画像などは日本語のページと共通
+# 値を { ja: …, en: … } のように書くと、言語ごとに変えられます。
+
+site:
+  title: { ja: サンプル株式会社, en: Sample Inc. }
+  description: { ja: mdweb で作ったサンプルサイトです。, en: A sample site built with mdweb. }
+  url: https://example.com        # 公開する URL(OGP・sitemap.xml に使う)
+  lang: ja                        # 基本の言語(ファイル名に言語の印がないページの言語。URL に印を付けない)
+  color: "#2563eb"                # 基調色
+  logo_text: SAMPLE               # 文字のロゴ。画像にするときは logo: /shared/logo.svg
+  tagline: Hello, mdweb.
+  company:                        # フッターに出す会社情報(不要なら消す)
+    name: { ja: サンプル株式会社, en: Sample Inc. }
+    name_en: Sample Inc.
+    address: { ja: 東京都千代田区1-1-1, en: "1-1-1 Chiyoda-ku, Tokyo" }
+    tel: 03-0000-0000
+  ga4_id: ''                      # Google アナリティクス 4 の測定 ID(G-XXXX)
+
+# 言語(書いた順に言語の切り替えに並ぶ)。1 つの言語だけのサイトなら、この項目を消す
+#   ja: { label: 日本語 }                ファイル名の印・URL の印(/ja/)と、切り替えに出す名前
+#   jp: { label: 日本語, hreflang: ja }  印と HTML の lang を分けるとき(index.jp.md → /jp/、<html lang="ja">)
+languages:
+  ja: { label: 日本語 }
+  en: { label: English }
+
+# 訳がないページ: hide(その言語では出さない)/ fallback(基本の言語の本文を、案内を付けて出す)
+untranslated: hide
+
+# トップページ(web/index.md)の見出しと一覧
+home:
+  title: Hello, mdweb.
+  lead:
+    ja: Markdown ファイルを置くだけで、そのままウェブサイトになります。
+    en: Drop Markdown files into a folder and they become a website.
+  links:
+    - { title: { ja: 実績を見る, en: Our work }, url: /works/ }
+    - { title: { ja: 会社概要, en: About us }, url: /about/ }
+    - { title: { ja: GitHub のリポジトリ, en: GitHub repository }, url: https://github.com/yasuda0404/mdweb }   # サイトの外へのリンクも書ける
+  # 注目記事(Pick Up): front matter に pickup: true を書いた記事だけを、Works & News の上に同じ見せ方で並べる。
+  # 注目記事がなければ出ない。不要ならこの項目を消す
+  pickup:
+    heading: Pick Up
+    subheading: { ja: 注目記事, en: Featured }
+    # list: [works, news]           # 対象のカテゴリー(省略時は下の list と同じ)
+  heading: Works & News
+  subheading: { ja: 実績とお知らせ, en: Our work and news }
+  list: [works, news]             # トップに並べるカテゴリー
+  per_page: 12                    # 「もっと見る」で増やす件数
+
+# カテゴリー = web/ 直下のフォルダ。書いた順にメニューに並びます。
+#   type: pages   固定ページ。中のページがサブメニューになる
+#   type: posts   記事。日付の新しい順の一覧ページ(/フォルダ名/)を自動で作る
+#                 submenu: true で記事をサブメニューに出す(submenu: 5 なら新しい順に 5 件)
+#                 footer_posts: 3 でフッターの欄に最新の記事を 3 件出す
+sections:
+  - dir: works
+    title: Works
+    type: posts
+    view: tiles                   # 一覧をサムネイル付きのタイルで
+    per_page: 12
+    submenu: true                 # 記事をサブメニューに出す(新しい順)
+    tags:                         # 絞り込みボタン(記事の front matter の tags と対応)
+      web: Web
+      print: Print
+  - dir: news
+    title: News
+    type: posts
+    view: list                    # 一覧を日付とタイトルの行で
+    per_page: 20
+    submenu: true                 # 記事をサブメニューに出す(件数を絞るなら submenu: 5)
+    badge: News                   # トップの一覧でサムネイルに付ける目印
+    footer_posts: 3               # フッターの News 欄に、最新の記事をこの件数だけ並べる(省略時はサブメニューと同じ)
+  - dir: about
+    title: About
+    type: pages
+    order: [access]               # サブメニューの並び(省略時は front matter の order → タイトル順)
+
+# 旧 URL からの転送(301)
+redirects:
+  # /old-page/: /about/
+
+# エディター(mise run edit)だけが使う設定。サーバーでは読まない
+# editor:
+#   # 「サーバーへ送る」の送り先。パスワードは書かない(~/.ssh/config と鍵を使う)
+#   deploy:
+#     - name: 本番
+#       host: heteml                    # ~/.ssh/config の Host の名前か user@host
+#       path: web/example.com/mdweb     # サーバーの公開フォルダ
+#       # site_yml: true                # _site.yml も送る(既定は送らない)

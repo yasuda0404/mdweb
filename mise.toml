@@ -1,0 +1,47 @@
+[env]
+# PHP は 8.4 以上を使う。Homebrew の php@8.4 が入っていればそれを優先し(heteml の PHP 8.3〜8.5 に近い)、
+# なければ PATH にある php(Homebrew の php など)を使う。版は tools/env-check.php が確かめる
+_.path = ["/opt/homebrew/opt/php@8.4/bin"]
+
+[tools]
+# エディターの画面(editor/ui)をビルドするときだけ使う。エディターを使うだけなら要らない
+node = "22"
+
+[tasks.env-check]
+description = "開発環境を確かめる(PHP 8.4 以上・mbstring・engine/vendor/)"
+hide = true
+run = "php tools/env-check.php"
+
+[tasks.dev]
+description = "雛形サイト(starter/web)をローカルで表示(http://127.0.0.1:3001/)"
+env = { MDWEB_CONTENT_DIR = "{{config_root}}/starter/web" }
+depends = ["env-check"]
+run = "php -S 127.0.0.1:3001 engine/router.php"
+
+[tasks.edit]
+description = "エディターを開く(http://127.0.0.1:3100/_edit/)。例: mise run edit ../example-site(省略時は starter/web)"
+depends = ["env-check"]
+run = "php tools/edit.php"
+
+[tasks.editor-build]
+description = "エディターの画面(editor/ui)をビルドして editor/public/ に書き出す"
+dir = "{{config_root}}/editor"
+run = "npm ci --no-audit --no-fund && npm run build"
+
+[tasks.editor-watch]
+description = "エディターの画面を、ソースを保存するたびにビルドし直す(mise run edit と一緒に使う)"
+dir = "{{config_root}}/editor"
+run = "npm run watch"
+
+[tasks.new-site]
+description = "雛形から新しいサイトフォルダを作る(例: mise run new-site ../example-site)"
+run = "php tools/new-site.php"
+
+[tasks.test]
+description = "テスト"
+depends = ["env-check"]
+run = "engine/vendor/bin/phpunit"
+
+[tasks.package]
+description = "heteml 用のリリース zip を作る"
+run = "scripts/package.sh"

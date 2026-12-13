@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+engine/vendor/
+engine/cache/
+.phpunit.cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+mise.local.toml
+export/
+Confidential/

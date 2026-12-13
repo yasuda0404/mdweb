@@ -1,0 +1,42 @@
+# mdweb のサイトフォルダ。web/ の中身がそのままサーバーの公開フォルダになる。
+[env]
+# PHP は 8.4 以上を使う。Homebrew の php@8.4 があれば優先し、なければ PATH にある php を使う
+_.path = ["/opt/homebrew/opt/php@8.4/bin"]
+# mdweb(エンジン)の場所。このフォルダからの相対パス
+MDWEB_HOME = "{{config_root}}/__MDWEB_HOME__"
+
+[tasks.env-check]
+description = "開発環境を確かめる(PHP 8.4 以上・mbstring・mdweb の engine/vendor/)"
+hide = true
+run = "php \"$MDWEB_HOME/tools/env-check.php\""
+
+[tasks.dev]
+description = "web/ をローカルで表示(http://127.0.0.1:3001/。MDWEB_PORT で変更可)。保存してリロードで反映"
+depends = ["env-check"]
+env = { MDWEB_CONTENT_DIR = "{{config_root}}/web" }
+run = "php -S \"127.0.0.1:${MDWEB_PORT:-3001}\" \"$MDWEB_HOME/engine/router.php\""
+
+[tasks.edit]
+description = "エディターで web/ を編集する(http://127.0.0.1:3100/_edit/。MDWEB_EDIT_PORT で変更可)"
+depends = ["env-check"]
+run = "php \"$MDWEB_HOME/tools/edit.php\" web"
+
+[tasks.new]
+description = "新しいページを作る(例: mise run new news \"展示会に出展しました\" expo)"
+depends = ["env-check"]
+run = "php \"$MDWEB_HOME/tools/new.php\" web"
+
+[tasks.check]
+description = "リンク切れ・画像切れなどを点検する"
+depends = ["env-check"]
+run = "php \"$MDWEB_HOME/tools/check.php\" web"
+
+[tasks.changes]
+description = "前回アップロードしてから変わったファイルを表示する"
+depends = ["env-check"]
+run = "php \"$MDWEB_HOME/tools/changes.php\" web build/.uploaded"
+
+[tasks.uploaded]
+description = "アップロードが済んだ印を付ける(次の mise run changes はここから)"
+depends = ["env-check"]
+run = "php \"$MDWEB_HOME/tools/changes.php\" web build/.uploaded --done"

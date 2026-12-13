@@ -1,0 +1,7 @@
+# サイト設定(公開ディレクトリの _site/config.yml)
+site_title: mdweb
+description: Markdown で書いたページを HTML で表示する mdweb のサンプルサイト
+lang: ja
+# ナビ・一覧に出さないディレクトリ
+exclude:
+  - assets
